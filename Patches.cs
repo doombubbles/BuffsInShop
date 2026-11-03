@@ -10,9 +10,7 @@ using Il2CppAssets.Scripts.Models.Towers.Behaviors;
 using Il2CppAssets.Scripts.Simulation;
 using Il2CppAssets.Scripts.Simulation.Input;
 using Il2CppAssets.Scripts.Simulation.Towers;
-using Il2CppAssets.Scripts.Simulation.Towers.Behaviors;
 using Il2CppAssets.Scripts.Utils;
-using Il2CppSystem.Collections.Generic;
 
 namespace BuffsInShop;
 
@@ -46,40 +44,6 @@ internal static class TowerManager_GetFreeUpgrade
     internal static void Postfix(Tower tower, int tier, ref bool __result) =>
         __result |= tower.towerModel.GetBehaviors<FreeUpgradeSupportModel>()
             .Any(model => model.upgrade < 0 && tier <= -model.upgrade);
-}
-
-/// <summary>
-/// Personal discount zone for Sun Temple / True Sun God buffed towers.
-/// </summary>
-[HarmonyPatch(typeof(TowerManager), nameof(TowerManager.GetZoneDiscount))]
-internal static class TowerManager_GetZoneDiscount
-{
-    [HarmonyPostfix]
-    internal static void Postfix(TowerManager __instance, TowerModel? towerModel,
-        Dictionary<string, List<DiscountZone>>? __result)
-    {
-        if (towerModel == null || __result == null) return;
-
-        var sunTemple = ModContent.GetInstance<SunTemple>();
-        var trueSunGod = ModContent.GetInstance<TrueSunGod>();
-
-        var tower = __instance.GetTowers().ToList().FirstOrDefault(tower =>
-            tower.towerModel?.Pointer == towerModel.Pointer && (sunTemple.HasBuff(tower) || trueSunGod.HasBuff(tower)));
-
-        if (tower == null) return;
-
-        foreach (var buff in new ModBuffInShop[] {sunTemple, trueSunGod}.Where(buff => buff.HasBuff(tower)))
-        {
-            var discountZoneModel = SunTemple.GetDiscountZone(buff.OriginTowerModel);
-
-            __result.TryAdd(discountZoneModel.stackName, new List<DiscountZone>());
-
-            __result[discountZoneModel.stackName].Add(new DiscountZone
-            {
-                discountZoneModel = discountZoneModel
-            });
-        }
-    }
 }
 
 /// <summary>

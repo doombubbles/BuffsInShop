@@ -178,6 +178,28 @@ public static class Extensions
     public static BananaCashIncreaseSupport.MutatorTower CreateMutator(
         this BananaCashIncreaseSupportModel bananaCashIncreaseSupportModel) => new(bananaCashIncreaseSupportModel);
 
+    public static ProjectileSpeedMutator CreateMutator(
+        this ActivateProjectileSpeedSupportZoneModel activateProjectileSpeedSupportZoneModel) => new(
+        new ActivateProjectileSpeedSupportZone
+        {
+            supportModel = activateProjectileSpeedSupportZoneModel
+        }, null);
+
+    public static RicochetMutator CreateMutator(
+        this ActivateRicochetSupportZoneModel activateRicochetSupportZoneModel) => new(
+        new ActivateRicochetSupportZone
+        {
+            supportModel = activateRicochetSupportZoneModel
+        }, null);
+
+    public static DamageBypassMutator CreateMutator(
+        this ActivateDamageBypassSupportZoneModel activateDamageBypassSupportZoneModel) => new(
+        new ActivateDamageBypassSupportZone
+        {
+            supportModel = activateDamageBypassSupportZoneModel
+        }, null);
+
+
     public static int Compare<T, TBase>(this (T, TBase) elements, Func<IEnumerable<T>, IEnumerable<T>> orderBy,
         Func<TBase, int>? fallback = null) where T : TBase
     {
