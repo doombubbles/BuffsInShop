@@ -54,7 +54,7 @@ public static class Extensions
         visibilitySupportModel = visibilitySupport
     });
 
-    public static AddBehaviorToTowerSupport.MutatorTower CreateMutator(
+    public static AddBehaviorToTowerSupportModel.MutatorTower CreateMutator(
         this AddBehaviorToTowerSupportModel addBehaviorToTowerSupport) => new(addBehaviorToTowerSupport.behaviors,
         addBehaviorToTowerSupport.mutationId, addBehaviorToTowerSupport.GetBuffIndicatorModel());
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-01
+
+- Fixed for BTD6 v58
+
 ## [1.2.0] - 2026-11-02
 
 - Added the Skywarden's Thunder's Decree buff to the shop
@@ -72,7 +76,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial Release
 
-[unreleased]: https://github.com/doombubbles/BuffsInShop/compare/1.2.0...HEAD
+[unreleased]: https://github.com/doombubbles/BuffsInShop/compare/1.2.1...HEAD
+[1.2.1]: https://github.com/doombubbles/BuffsInShop/compare/1.2.0...1.2.1
 [1.2.0]: https://github.com/doombubbles/BuffsInShop/compare/1.1.6...1.2.0
 [1.1.6]: https://github.com/doombubbles/BuffsInShop/compare/1.1.5...1.1.6
 [1.1.5]: https://github.com/doombubbles/BuffsInShop/compare/1.1.4...1.1.5
